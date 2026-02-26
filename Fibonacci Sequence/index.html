@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fibonacci Sequence - Complete Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #555;
+            margin: 15px 0 10px 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        input[type="number"] {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            min-width: 200px;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.1s;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .result-box {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .fibonacci-number {
+            font-size: 2em;
+            color: #667eea;
+            font-weight: bold;
+            word-break: break-word;
+        }
+
+        .sequence-display {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            line-height: 2;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.2em;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .performance-note {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .tab-container {
+            margin-top: 20px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            padding: 20px;
+        }
+
+        .error-message {
+            color: #dc3545;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔢 Fibonacci Sequence Explorer</h1>
+
+        <!-- Main Calculator Card -->
+        <div class="card">
+            <h2>Fibonacci Calculator</h2>
+            <div class="input-group">
+                <input type="number" id="fibInput" min="0" max="1000" value="10" placeholder="Enter position (n)">
+                <button onclick="calculateFibonacci()">Calculate</button>
+                <button onclick="generateSequence()" class="secondary">Generate Sequence</button>
+                <button onclick="clearResults()" style="background: #6c757d;">Clear</button>
+            </div>
+
+            <div class="result-box">
+                <h3>Result:</h3>
+                <div id="singleResult" class="fibonacci-number">0</div>
+                <div id="calculationTime" style="color: #666; font-size: 0.9em; margin-top: 10px;"></div>
+            </div>
+
+            <div id="sequenceResult" class="sequence-display" style="display: none;"></div>
+            
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+        </div>
+
+        <!-- Implementation Methods Card -->
+        <div class="card">
+            <h2>📊 All Implementation Methods</h2>
+            
+            <div class="tab-container">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="showTab('iterative')">Iterative (Best)</button>
+                    <button class="tab-btn" onclick="showTab('recursive')">Recursive (Easiest)</button>
+                    <button class="tab-btn" onclick="showTab('memoized')">Memoized</button>
+                    <button class="tab-btn" onclick="showTab('generator')">Generator</button>
+                    <button class="tab-btn" onclick="showTab('matrix')">Matrix (Fastest)</button>
+                </div>
+
+                <!-- Iterative Tab -->
+                <div id="iterative" class="tab-content active">
+                    <h3>Iterative Method ⭐ Best for Real-World Use</h3>
+                    <pre><code>function fibonacciIterative(n) {
+    if (n &lt;= 1) return n;
+    let prev = 0, current = 1;
+    for (let i = 2; i &lt;= n; i++) {
+        [prev, current] = [current, prev + current];
+    }
+    return current;
+}</code></pre>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Time Complexity</div>
+                            <div class="info-value">O(n) - Linear</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Space Complexity</div>
+                            <div class="info-value">O(1) - Constant</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Max n (practical)</div>
+                            <div class="info-value">10,000,000+</div>
+                        </div>
+                    </div>
+                    <button onclick="testMethod('iterative')">Test This Method</button>
+                </div>
+
+                <!-- Recursive Tab -->
+                <div id="recursive" class="tab-content">
+                    <h3>Recursive Method 📚 Easiest to Understand</h3>
+                    <pre><code>function fibonacciRecursive(n) {
+    if (n &lt;= 1) return n;
+    return fibonacciRecursive(n - 1) + fibonacciRecursive(n - 2);
+}</code></pre>
+                    <div class="performance-note">
+                        ⚠️ Warning: Very slow for n > 40! Use only for learning.
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Time Complexity</div>
+                            <div class="info-value">O(2ⁿ) - Exponential</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Space Complexity</div>
+                            <div class="info-value">O(n) - Call stack</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Max n (practical)</div>
+                            <div class="info-value">40</div>
+                        </div>
+                    </div>
+                    <button onclick="testMethod('recursive')">Test This Method</button>
+                </div>
+
+                <!-- Memoized Tab -->
+                <div id="memoized" class="tab-content">
+                    <h3>Memoized Method 📦 Optimized Recursion</h3>
+                    <pre><code>function fibonacciMemoized() {
+    const cache = {};
+    return function fib(n) {
+        if (n &lt;= 1) return n;
+        if (cache[n]) return cache[n];
+        cache[n] = fib(n - 1) + fib(n - 2);
+        return cache[n];
+    };
+}</code></pre>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Time Complexity</div>
+                            <div class="info-value">O(n) - Linear</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Space Complexity</div>
+                            <div class="info-value">O(n) - Cache</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Max n (practical)</div>
+                            <div class="info-value">10,000</div>
+                        </div>
+                    </div>
+                    <button onclick="testMethod('memoized')">Test This Method</button>
+                </div>
+
+                <!-- Generator Tab -->
+                <div id="generator" class="tab-content">
+                    <h3>Generator Method 🔄 Memory Efficient</h3>
+                    <pre><code>function* fibonacciGenerator() {
+    let prev = 0, curr = 1;
+    yield prev;
+    yield curr;
+    while(true) {
+        [prev, curr] = [curr, prev + curr];
+        yield curr;
+    }
+}</code></pre>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Time Complexity</div>
+                            <div class="info-value">O(n) per value</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Space Complexity</div>
+                            <div class="info-value">O(1) - Constant</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Best For</div>
+                            <div class="info-value">Infinite sequences</div>
+                        </div>
+                    </div>
+                    <button onclick="testMethod('generator')">Test This Method</button>
+                </div>
+
+                <!-- Matrix Tab -->
+                <div id="matrix" class="tab-content">
+                    <h3>Matrix Method 🚀 Fastest for Large n</h3>
+                    <pre><code>function fibonacciMatrix(n) {
+    function power(matrix, n) {
+        if (n &lt;= 1) return matrix;
+        const half = power(matrix, Math.floor(n/2));
+        return multiply(half, half);
+    }
+    // Matrix multiplication logic...
+}</code></pre>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Time Complexity</div>
+                            <div class="info-value">O(log n) - Logarithmic</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Space Complexity</div>
+                            <div class="info-value">O(log n)</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Best For</div>
+                            <div class="info-value">n > 10,000,000</div>
+                        </div>
+                    </div>
+                    <button onclick="testMethod('matrix')">Test This Method</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Comparison Card -->
+        <div class="card">
+            <h2>⚡ Performance Comparison</h2>
+            <div class="input-group">
+                <input type="number" id="compareInput" min="0" max="1000" value="40" placeholder="Enter n for comparison">
+                <button onclick="comparePerformance()">Compare All Methods</button>
+            </div>
+            <div id="comparisonResults">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Method</th>
+                            <th>Result</th>
+                            <th>Time (ms)</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comparisonBody">
+                        <tr>
+                            <td colspan="4" style="text-align: center;">Enter a number and click Compare</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Properties Card -->
+        <div class="card">
+            <h2>✨ Fibonacci Properties</h2>
+            <div class="input-group">
+                <input type="number" id="propertyInput" min="0" value="21" placeholder="Enter a number">
+                <button onclick="checkProperties()">Check Properties</button>
+            </div>
+            <div id="propertyResults" class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Is Fibonacci Number?</div>
+                    <div class="info-value" id="isFib">-</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Position in Sequence</div>
+                    <div class="info-value" id="fibPosition">-</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Golden Ratio</div>
+                    <div class="info-value" id="goldenRatio">-</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Fibonacci Sequence Explorer - Learn, Compare, and Understand</p>
+        </footer>
+    </div>
+
+    <script>
+        // ==================== FIBONACCI IMPLEMENTATIONS ====================
+
+        // 1. RECURSIVE (Easiest to understand)
+        function fibonacciRecursive(n) {
+            if (n < 0) throw new Error("n must be non-negative");
+            if (n <= 1) return n;
+            return fibonacciRecursive(n - 1) + fibonacciRecursive(n - 2);
+        }
+
+        // 2. ITERATIVE (Best for real-world use)
+        function fibonacciIterative(n) {
+            if (n < 0) throw new Error("n must be non-negative");
+            if (n <= 1) return n;
+            
+            let prev = 0;
+            let current = 1;
+            
+            for (let i = 2; i <= n; i++) {
+                [prev, current] = [current, prev + current];
+            }
+            
+            return current;
+        }
+
+        // 3. MEMOIZED (Optimized recursion)
+        const fibonacciMemoized = (function() {
+            const cache = {};
+            
+            return function fib(n) {
+                if (n < 0) throw new Error("n must be non-negative");
+                if (n <= 1) return n;
+                
+                if (cache[n] !== undefined) {
+                    return cache[n];
+                }
+                
+                cache[n] = fib(n - 1) + fib(n - 2);
+                return cache[n];
+            };
+        })();
+
+        // 4. GENERATOR (Memory efficient for sequences)
+        function* fibonacciGenerator() {
+            let prev = 0;
+            let current = 1;
+            
+            yield prev;
+            yield current;
+            
+            while (true) {
+                [prev, current] = [current, prev + current];
+                yield current;
+            }
+        }
+
+        // 5. MATRIX (Fastest for very large n)
+        function fibonacciMatrix(n) {
+            if (n < 0) throw new Error("n must be non-negative");
+            if (n <= 1) return n;
+            
+            function multiply(a, b) {
+                return [
+                    a[0]*b[0] + a[1]*b[2],
+                    a[0]*b[1] + a[1]*b[3],
+                    a[2]*b[0] + a[3]*b[2],
+                    a[2]*b[1] + a[3]*b[3]
+                ];
+            }
+            
+            function power(matrix, n) {
+                if (n === 1) return matrix;
+                
+                if (n % 2 === 0) {
+                    const half = power(matrix, n / 2);
+                    return multiply(half, half);
+                } else {
+                    return multiply(matrix, power(matrix, n - 1));
+                }
+            }
+            
+            const base = [1, 1, 1, 0];
+            const result = power(base, n);
+            return result[1];
+        }
+
+        // ==================== HELPER FUNCTIONS ====================
+
+        function measureTime(fn, ...args) {
+            const start = performance.now();
+            const result = fn(...args);
+            const end = performance.now();
+            return { result, time: end - start };
+        }
+
+        function isFibonacci(num) {
+            if (num < 0) return false;
+            
+            const isPerfectSquare = (x) => {
+                const s = Math.floor(Math.sqrt(x));
+                return s * s === x;
+            };
+            
+            return isPerfectSquare(5 * num * num + 4) || 
+                   isPerfectSquare(5 * num * num - 4);
+        }
+
+        function findFibonacciPosition(num) {
+            if (num < 0) return -1;
+            
+            let a = 0, b = 1, pos = 1;
+            while (b < num) {
+                [a, b] = [b, a + b];
+                pos++;
+            }
+            return b === num ? pos : -1;
+        }
+
+        function getGoldenRatio(n) {
+            if (n < 2) return "Need n >= 2";
+            const fib1 = fibonacciIterative(n);
+            const fib2 = fibonacciIterative(n - 1);
+            return (fib1 / fib2).toFixed(10);
+        }
+
+        // ==================== UI FUNCTIONS ====================
+
+        function showTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        function calculateFibonacci() {
+            const input = document.getElementById('fibInput');
+            const n = parseInt(input.value);
+            const resultDiv = document.getElementById('singleResult');
+            const timeDiv = document.getElementById('calculationTime');
+            const sequenceDiv = document.getElementById('sequenceResult');
+            const errorDiv = document.getElementById('errorMessage');
+            
+            // Hide previous results
+            sequenceDiv.style.display = 'none';
+            errorDiv.style.display = 'none';
+            
+            if (isNaN(n) || n < 0) {
+                errorDiv.textContent = 'Please enter a valid non-negative number';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            if (n > 10000) {
+                errorDiv.textContent = 'Number too large for display. Try a smaller number (n ≤ 10000)';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            try {
+                const { result, time } = measureTime(fibonacciIterative, n);
+                
+                // Format large numbers
+                if (result > 1e15) {
+                    resultDiv.textContent = result.toExponential(5);
+                } else {
+                    resultDiv.textContent = result.toLocaleString();
+                }
+                
+                timeDiv.textContent = `Calculated in ${time.toFixed(3)} ms using iterative method`;
+            } catch (error) {
+                errorDiv.textContent = 'Error calculating Fibonacci number';
+                errorDiv.style.display = 'block';
+            }
+        }
+
+        function generateSequence() {
+            const input = document.getElementById('fibInput');
+            const n = parseInt(input.value);
+            const sequenceDiv = document.getElementById('sequenceResult');
+            const errorDiv = document.getElementById('errorMessage');
+            const resultDiv = document.getElementById('singleResult');
+            
+            // Hide error, show sequence
+            errorDiv.style.display = 'none';
+            
+            if (isNaN(n) || n < 0 || n > 100) {
+                errorDiv.textContent = 'Please enter a valid number between 0 and 100 for sequence generation';
+                errorDiv.style.display = 'block';
+                sequenceDiv.style.display = 'none';
+                return;
+            }
+            
+            const sequence = [];
+            for (let i = 0; i <= n; i++) {
+                sequence.push(fibonacciIterative(i));
+            }
+            
+            sequenceDiv.textContent = `F(0) to F(${n}): ${sequence.join(' → ')}`;
+            sequenceDiv.style.display = 'block';
+            
+            // Update single result
+            resultDiv.textContent = `F(${n}) = ${fibonacciIterative(n).toLocaleString()}`;
+        }
+
+        function clearResults() {
+            document.getElementById('fibInput').value = '10';
+            document.getElementById('singleResult').textContent = '0';
+            document.getElementById('calculationTime').textContent = '';
+            document.getElementById('sequenceResult').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        function testMethod(method) {
+            const n = parseInt(document.getElementById('fibInput').value);
+            const resultDiv = document.getElementById('singleResult');
+            const timeDiv = document.getElementById('calculationTime');
+            const errorDiv = document.getElementById('errorMessage');
+            
+            errorDiv.style.display = 'none';
+            
+            if (isNaN(n) || n < 0) {
+                errorDiv.textContent = 'Please enter a valid number';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            try {
+                let result, time;
+                
+                switch(method) {
+                    case 'iterative':
+                        ({ result, time } = measureTime(fibonacciIterative, n));
+                        break;
+                    case 'recursive':
+                        if (n > 40) {
+                            errorDiv.textContent = 'Recursive method is too slow for n > 40. Try a smaller number.';
+                            errorDiv.style.display = 'block';
+                            return;
+                        }
+                        ({ result, time } = measureTime(fibonacciRecursive, n));
+                        break;
+                    case 'memoized':
+                        ({ result, time } = measureTime(fibonacciMemoized, n));
+                        break;
+                    case 'generator':
+                        const gen = fibonacciGenerator();
+                        let value;
+                        const start = performance.now();
+                        for (let i = 0; i <= n; i++) {
+                            value = gen.next().value;
+                        }
+                        result = value;
+                        time = performance.now() - start;
+                        break;
+                    case 'matrix':
+                        ({ result, time } = measureTime(fibonacciMatrix, n));
+                        break;
+                }
+                
+                resultDiv.textContent = result > 1e15 ? result.toExponential(5) : result.toLocaleString();
+                timeDiv.textContent = `Calculated in ${time.toFixed(3)} ms using ${method} method`;
+            } catch (error) {
+                errorDiv.textContent = `Error: ${error.message}`;
+                errorDiv.style.display = 'block';
+            }
+        }
+
+        function comparePerformance() {
+            const n = parseInt(document.getElementById('compareInput').value);
+            const tbody = document.getElementById('comparisonBody');
+            
+            if (isNaN(n) || n < 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: red;">Please enter a valid number</td></tr>`;
+                return;
+            }
+            
+            const methods = [
+                { name: 'Iterative (Best)', fn: fibonacciIterative },
+                { name: 'Memoized', fn: fibonacciMemoized },
+                { name: 'Matrix (Fastest)', fn: fibonacciMatrix }
+            ];
+            
+            // Add recursive only for small n
+            if (n <= 40) {
+                methods.push({ name: 'Recursive (Easiest)', fn: fibonacciRecursive });
+            }
+            
+            // Add generator
+            methods.push({ 
+                name: 'Generator', 
+                fn: (n) => {
+                    const gen = fibonacciGenerator();
+                    let val;
+                    for (let i = 0; i <= n; i++) {
+                        val = gen.next().value;
+                    }
+                    return val;
+                }
+            });
+            
+            let html = '';
+            
+            methods.forEach(method => {
+                try {
+                    const { result, time } = measureTime(method.fn, n);
+                    const status = time < 1000 ? '✅ Fast' : time < 5000 ? '⚠️ OK' : '🐢 Slow';
+                    
+                    html += `<tr>
+                        <td>${method.name}</td>
+                        <td>${result > 1e15 ? result.toExponential(5) : result.toLocaleString()}</td>
+                        <td>${time.toFixed(2)} ms</td>
+                        <td>${status}</td>
+                    </tr>`;
+                } catch (error) {
+                    html += `<tr style="color: red;">
+                        <td>${method.name}</td>
+                        <td colspan="3">Error: ${error.message}</td>
+                    </tr>`;
+                }
+            });
+            
+            tbody.innerHTML = html;
+        }
+
+        function checkProperties() {
+            const num = parseInt(document.getElementById('propertyInput').value);
+            
+            if (isNaN(num) || num < 0) {
+                document.getElementById('isFib').textContent = 'Invalid input';
+                document.getElementById('fibPosition').textContent = '-';
+                document.getElementById('goldenRatio').textContent = '-';
+                return;
+            }
+            
+            const isFib = isFibonacci(num);
+            const position = findFibonacciPosition(num);
+            
+            document.getElementById('isFib').textContent = isFib ? '✅ Yes' : '❌ No';
+            document.getElementById('fibPosition').textContent = position > 0 ? position : 'Not in sequence';
+            
+            // Calculate golden ratio if possible
+            if (num >= 2) {
+                const ratio = getGoldenRatio(num);
+                document.getElementById('goldenRatio').textContent = ratio;
+            } else {
+                document.getElementById('goldenRatio').textContent = 'Need n ≥ 2';
+            }
+        }
+
+        // Initialize on page load
+        window.onload = function() {
+            calculateFibonacci();
+        };
+    </script>
+</body>
+</html>
